@@ -1,0 +1,142 @@
+<ion-content class="ion-padding perfil-chofer-container">
+
+  <!-- Foto de Perfil y Encabezado Personal -->
+  <div class="perfil-avatar-section">
+    <div class="avatar-wrapper">
+      @if (imagenPerfil()) {
+        <img [src]="imagenPerfil()" alt="Foto del conductor" class="driver-photo" />
+      } @else {
+        <div class="avatar-placeholder">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+      }
+      <ion-button class="btn-change-photo" size="small" shape="circle" color="primary" (click)="cambiarFoto()">
+        <ion-icon name="camera-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+    <h2>{{ nombreCompleto() }}</h2>
+    <span class="badge-linea">{{ formularioPerfil.get('lineaTransporte')?.value }}</span>
+  </div>
+
+  <form [formGroup]="formularioPerfil" (ngSubmit)="guardarCambios()">
+
+    <!-- BLOQUE 1: DATOS PERSONALES -->
+    <div class="section-divider">
+      <ion-icon name="person-circle-outline"></ion-icon>
+      <span>Datos Personales</span>
+    </div>
+
+    <ion-card class="form-card ion-no-margin ion-padding">
+      <label class="input-label">Teléfono celular</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="phone-portrait-outline" slot="start" color="medium"></ion-icon>
+        <!-- 💡 CORREGIDO: Se usa label explícita interna para forzar el renderizado en Ionic moderno -->
+        <ion-input 
+          type="tel" 
+          formControlName="telefono"
+          [value]="formularioPerfil.get('telefono')?.value">
+        </ion-input>
+      </ion-item>
+
+      <label class="input-label ion-margin-top">Línea de transporte asignada</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="business-outline" slot="start" color="medium"></ion-icon>
+        <ion-input 
+          type="text" 
+          formControlName="lineaTransporte"
+          [value]="formularioPerfil.get('lineaTransporte')?.value">
+        </ion-input>
+      </ion-item>
+    </ion-card>
+
+    <!-- BLOQUE 2: DATOS DEL VEHÍCULO -->
+    <div class="section-divider ion-margin-top">
+      <ion-icon name="bus-outline"></ion-icon>
+      <span>Datos del Vehículo</span>
+    </div>
+
+    <ion-card class="form-card ion-no-margin ion-padding">
+      <label class="input-label">Placa del vehículo</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="card-outline" slot="start" color="medium"></ion-icon>
+        <ion-input 
+          type="text" 
+          formControlName="placa" 
+          class="uppercase-input"
+          [value]="formularioPerfil.get('placa')?.value">
+        </ion-input>
+      </ion-item>
+
+      <label class="input-label ion-margin-top">Modelo / Carrocería</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="options-outline" slot="start" color="medium"></ion-icon>
+        <ion-input 
+          type="text" 
+          formControlName="modelo"
+          [value]="formularioPerfil.get('modelo')?.value">
+        </ion-input>
+      </ion-item>
+
+      <label class="input-label ion-margin-top">Color predominante</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="color-palette-outline" slot="start" color="medium"></ion-icon>
+        <ion-input 
+          type="text" 
+          formControlName="color"
+          [value]="formularioPerfil.get('color')?.value">
+        </ion-input>
+      </ion-item>
+    </ion-card>
+
+    <!-- BLOQUE 3: DATOS BANCARIOS -->
+    <div class="section-divider ion-margin-top">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <span>Datos del Pago Móvil</span>
+    </div>
+
+    <ion-card class="form-card ion-no-margin ion-padding">
+      <label class="input-label">Banco receptor</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="shield-checkmark-outline" slot="start" color="medium"></ion-icon>
+        <!-- 💡 CORREGIDO: En el select se debe enlazar la propiedad [value] reactiva -->
+        <ion-select 
+          formControlName="banco" 
+          [value]="formularioPerfil.get('banco')?.value"
+          interface="popover" 
+          style="width: 100%;">
+          <ion-select-option value="0102">Banco de Venezuela</ion-select-option>
+          <ion-select-option value="0105">Mercantil Banco</ion-select-option>
+          <ion-select-option value="0108">Provincial</ion-select-option>
+          <ion-select-option value="0134">Banesco</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <label class="input-label ion-margin-top">Teléfono afiliado al banco</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="phone-portrait-outline" slot="start" color="medium"></ion-icon>
+        <ion-input 
+          type="tel" 
+          formControlName="telefonoBanco"
+          [value]="formularioPerfil.get('telefonoBanco')?.value">
+        </ion-input>
+      </ion-item>
+
+      <label class="input-label ion-margin-top">Cédula del titular</label>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+        <ion-input 
+          type="text" 
+          formControlName="cedulaBanco"
+          [value]="formularioPerfil.get('cedulaBanco')?.value">
+        </ion-input>
+      </ion-item>
+    </ion-card>
+
+    <ion-button expand="block" shape="round" color="primary" type="submit" class="btn-guardar-chofer ion-margin-top ion-margin-bottom" [disabled]="formularioPerfil.invalid">
+      <ion-icon slot="start" name="save-outline"></ion-icon>
+      Guardar Perfil de Conductor
+    </ion-button>
+
+  </form>
+
+</ion-content>

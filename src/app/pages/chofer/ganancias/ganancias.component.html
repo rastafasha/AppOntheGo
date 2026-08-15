@@ -1,0 +1,46 @@
+<ion-content class="ion-padding ganancias-container">
+
+  <div class="ganancias-header-section">
+    <h2>Mi Contabilidad</h2>
+    <p>Balance de pasajes del día</p>
+  </div>
+
+  <!-- Tarjeta de Balance: Fondos Digitales Acumulados -->
+  <ion-card class="balance-card-chofer">
+    <ion-card-content>
+      <div class="balance-meta">
+        <ion-icon name="wallet-outline"></ion-icon>
+        <span>Balance Digital Acumulado</span>
+      </div>
+      
+      <div class="amount-display">
+        <h1>Bs. {{ balanceBs() | number:'1.2-2' }}</h1>
+        <p>Dinero disponible en la plataforma</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Sección: Datos del Pago Móvil -->
+  <div class="section-title">
+    <h3>Cuenta de Pago Móvil</h3>
+  </div>
+
+  <ion-card class="banco-card ion-no-margin ion-padding">
+    <div class="banco-row">
+      <div class="banco-icon-box">
+        <ion-icon name="card-outline"></ion-icon>
+      </div>
+      <div class="banco-details">
+        <h2>{{ datosBanco().bancoNombre }}</h2>
+        <p>Teléfono: <strong>{{ datosBanco().telefono }}</strong></p>
+        <p>Cédula: <strong>{{ datosBanco().cedula }}</strong></p>
+      </div>
+    </div>
+    
+    <div class="pago-movil-notice">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <p>Estos datos se usan para los pasajeros que paguen mediante Pago Móvil tradicional interbancario.</p>
+    </div>
+  </ion-card>
+
+</ion-content>

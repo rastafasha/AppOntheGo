@@ -1,0 +1,85 @@
+<!-- Control nativo para deslizar hacia abajo y actualizar el saldo -->
+<ion-refresher slot="fixed" (ionRefresh)="cargarDatosCartera($event)">
+  <ion-refresher-content name="crescent"></ion-refresher-content>
+</ion-refresher>
+
+<ion-content class="ion-padding home-pasajero-container">
+  
+  <!-- Saludo de Bienvenida -->
+  <div class="welcome-header">
+    <div class="text-user-block">
+      <p>Hola, ¡buen día!</p>
+      <h2>{{ nombreUsuario() }}</h2>
+    </div>
+
+    <!-- Botón de Logout estilizado, visible y sin la propiedad slot -->
+    <ion-button fill="clear" color="medium" class="btn-logout-pasajero" (click)="logout()">
+      <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+
+  <!-- Tarjeta Principal: Cartera Digital de Camionetas -->
+  <ion-card class="wallet-card">
+    <ion-card-content>
+      <div class="wallet-header">
+        <ion-icon name="wallet-outline"></ion-icon>
+        <ion-text>Mi Cartera Digital</ion-text>
+      </div>
+      
+      <!-- Renderizado reactivo mediante Signals -->
+      <div class="balance-section">
+        <h1>Bs. {{ saldoBs() | number:'1.2-2' }}</h1>
+        <p>Saldo disponible para líneas urbanas</p>
+      </div>
+
+      <!-- Acción rápida para inyectar fondos -->
+      <div class="wallet-actions">
+        <ion-button fill="clear" color="light" (click)="recargarCartera()">
+          <ion-icon slot="start" name="arrow-up-circle-outline"></ion-icon>
+          Recargar Saldo
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Sección Informativa / Accesos Rápidos -->
+  <div class="info-section-title">
+    <h3>¿Cómo pagar tu pasaje urbano?</h3>
+  </div>
+
+  <ion-list lines="none" class="steps-list">
+    <ion-item class="step-item">
+      <div class="step-number" slot="start">1</div>
+      <ion-label>
+        <h2>Ubica el código QR</h2>
+        <p>Está pegado en un lugar visible dentro de la camioneta.</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item class="step-item ion-margin-top">
+      <div class="step-number" slot="start">2</div>
+      <ion-label>
+        <h2>Escanea con tu celular</h2>
+        <p>Presiona el botón de abajo para activar tu cámara.</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item class="step-item ion-margin-top">
+      <div class="step-number" slot="start">3</div>
+      <ion-label>
+        <h2>Confirma y viaja</h2>
+        <p>Selecciona tus pasajes y el monto se debitará al instante.</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Botón de Acción Flotante Principal: Escáner QR de Camionetas -->
+  <div class="scan-button-container">
+    <ion-button expand="block" shape="round" color="primary" class="btn-scan" (click)="abrirEscanerQr()">
+      <ion-icon slot="start" name="scan-outline"></ion-icon>
+      Escanear QR de Camioneta
+    </ion-button>
+  </div>
+
+</ion-content>

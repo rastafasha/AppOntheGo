@@ -1,0 +1,48 @@
+<ion-content class="ion-padding chofer-home-container">
+
+  <!-- Info de la Línea y Conductor -->
+  <div class="chofer-header-brand">
+    <div class="text-info-block">
+      <h2>{{ nombreChofer() }}</h2>
+      <p class="linea-text">
+        <ion-icon name="business-outline"></ion-icon> 
+        {{ lineaTransporte() }}
+      </p>
+    </div>
+    
+    <!-- Botón de Logout estilizado y limpio (Removido el slot="end" inútil) -->
+    <ion-button fill="clear" color="danger" class="btn-logout" (click)="logout()">
+      <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Tarjeta Central del Código QR del Vehículo -->
+  <ion-card class="qr-display-card ion-no-margin">
+    <ion-card-content class="ion-text-center">
+      
+      <div class="vehiculo-badge">
+        <ion-icon name="bus-outline"></ion-icon>
+        <span>{{ datosVehiculo().modelo }} • <strong>{{ datosVehiculo().placa }}</strong></span>
+      </div>
+
+      <!-- Contenedor del QR que viene del Backend en Base64 -->
+      <div class="qr-image-wrapper">
+        @if (qrImageBase64()) {
+          <img [src]="qrImageBase64()" alt="Código QR de la Unidad" />
+        } @else {
+          <div class="qr-placeholder">
+            <ion-spinner name="crescent" color="primary"></ion-spinner>
+            <p>Generando código QR seguro...</p>
+          </div>
+        }
+      </div>
+
+      <p class="qr-instructions">
+        Muestra este código al pasajero para recibir pagos directos de su cartera digital.
+      </p>
+
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

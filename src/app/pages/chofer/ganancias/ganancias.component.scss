@@ -1,0 +1,123 @@
+.ganancias-container {
+  --background: #f4f6f9;
+
+  .ganancias-header-section {
+    margin-top: 20px;
+    margin-bottom: 25px;
+    padding-left: 6px;
+    text-align: left;
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    p {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+  }
+
+  .balance-card-chofer {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%); // Verde financiero exitoso
+    border-radius: 24px;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+    margin: 0 0 30px 0;
+    color: #ffffff;
+
+    .balance-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .amount-display {
+      margin-top: 20px;
+      text-align: left;
+
+      h1 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 800;
+      }
+      p {
+        margin: 4px 0 0 0;
+        font-size: 13px;
+        opacity: 0.75;
+      }
+    }
+  }
+
+  .section-title {
+    text-align: left;
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      margin: 0 0 12px 6px;
+    }
+  }
+
+  .banco-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+    text-align: left;
+
+    .banco-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+
+      .banco-icon-box {
+        background: #f0fdf4;
+        color: #10b981;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+      }
+
+      .banco-details {
+        h2 {
+          margin: 0;
+          font-size: 16px;
+          font-weight: 700;
+          color: #1e293b;
+        }
+        p {
+          margin: 3px 0 0 0;
+          font-size: 13px;
+          color: #475569;
+        }
+      }
+    }
+
+    .pago-movil-notice {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      gap: 8px;
+      color: #64748b;
+      
+      ion-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+    }
+  }
+}

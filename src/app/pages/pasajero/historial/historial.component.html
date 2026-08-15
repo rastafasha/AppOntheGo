@@ -1,0 +1,72 @@
+<ion-content class="ion-padding historial-container">
+
+  <!-- Encabezado de la Sección -->
+  <div class="historial-header-section">
+    <h2>Mis Pagos</h2>
+    <p>Historial completo de viajes y recargas</p>
+  </div>
+
+  <!-- Listado de Transacciones Cronológicas -->
+  <ion-list lines="none" class="transacciones-list">
+
+    <!-- @for optimizado de Angular 19 con tracking único de ID -->
+    @for (pago of historialPagos(); track pago.pid) {
+    <ion-item class="transaction-item ion-margin-bottom">
+
+      <!-- Icono Dinámico según el método de pago -->
+      <div class="icon-avatar-box" slot="start" [ngClass]="pago.metodoPago.toLowerCase()">
+        @switch (pago.metodoPago) {
+        @case ('METRO_COMPRA') {
+        <ion-icon name="subway-outline"></ion-icon>
+        }
+        @case ('INTERNO_APP') {
+        <ion-icon name="bus-outline"></ion-icon>
+        }
+        @case ('PAGO_MOVIL_EXTERNO') {
+        <ion-icon name="phone-portrait-outline"></ion-icon>
+        }
+        }
+      </div>
+
+      <!-- Textos Descriptivos de la Operación -->
+      <ion-label class="transaction-details">
+        @switch (pago.metodoPago) {
+        @case ('METRO_COMPRA') {
+        <h2>Compra de Pasajes Metro</h2>
+        <p>Billetera Digital Integrada</p>
+        }
+        @case ('INTERNO_APP') {
+        <!-- Forzamos la lectura segura como objeto para saltar el tipado estricto del HTML -->
+        <h2>{{ $any(pago.destinoChoferId)?.lineaTransporte || 'Línea Urbana' }}</h2>
+        <p>Unidad: <strong>{{ $any(pago.destinoChoferId)?.vehiculo?.placa || 'Camioneta' }}</strong></p>
+        }
+        @case ('PAGO_MOVIL_EXTERNO') {
+        <h2>Pago Móvil a Conductor</h2>
+        <!-- Si el chofer también se pobló en el pago móvil, muestra su línea, si no, genérico -->
+        <p>{{ $any(pago.destinoChoferId)?.lineaTransporte || 'Ref: ' + (pago.referenciaBancaria || 'Externa') }}</p>
+        }
+        }
+        <!-- 💡 CORREGIDO: Cambiado 'pago.fecha' por 'pago.fechaTransaccion' -->
+        <span class="transaction-time">{{ pago.fechaTransaccion | date:'dd/MM/yyyy - hh:mm a' }}</span>
+      </ion-label>
+
+
+      <!-- Monto de la Transacción -->
+      <div slot="end" class="transaction-amount">
+        <ion-text color="dark">Bs. {{ pago.montoBs | number:'1.2-2' }}</ion-text>
+        <span class="status-badge approved">Completado</span>
+      </div>
+
+    </ion-item>
+    } @empty {
+    <!-- Vista alternativa en caso de que no existan pagos registrados -->
+    <div class="empty-history-state">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <h3>Sin transacciones</h3>
+      <p>Aún no has realizado pagos en el sistema de transporte.</p>
+    </div>
+    }
+
+  </ion-list>
+
+</ion-content>

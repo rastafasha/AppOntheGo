@@ -1,0 +1,88 @@
+<ion-content class="ion-padding metro-container">
+
+  <!-- Encabezado Temático del Metro de Caracas -->
+  <div class="metro-header-brand">
+    <div class="metro-logo-wrapper">
+      <ion-icon name="subway-outline"></ion-icon>
+    </div>
+    <h2>Metro de Caracas</h2>
+    <p>Control de accesos y boletos digitales</p>
+  </div>
+
+  <!-- 🚨 ALERTA CRÍTICA: Notificación inteligente a partir de 3 pasajes o menos -->
+  @if (cantidadPasajes() <= 3) {
+    <div class="alert-banner-metro ion-margin-bottom">
+      <div class="alert-icon-box">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+      </div>
+      <div class="alert-text-box">
+        <h3>¡Pasajes Insuficientes!</h3>
+        <p>Te quedan solo <strong>{{ cantidadPasajes() }}</strong> pasajes. Evita colas en taquilla y recarga ahora mismo.</p>
+      </div>
+    </div>
+  }
+
+  <!-- Tarjeta de Balance: Pasajes Disponibles -->
+  <ion-card class="ticket-balance-card">
+    <ion-card-content>
+      <div class="card-top-info">
+        <ion-text class="card-subtitle">Pasajes Disponibles</ion-text>
+        <span class="badge-status" [class.badge-low]="cantidadPasajes() <= 3">
+          {{ cantidadPasajes() <= 3 ? 'Recarga Requerida' : 'Estado Óptimo' }}
+        </span>
+      </div>
+
+      <div class="balance-display">
+        <h1>{{ cantidadPasajes() }}</h1>
+        <p>Viajes digitales activos en tu cuenta</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Formulario / Selector para la Compra de Nuevos Pasajes -->
+  <div class="section-title">
+    <h3>Adquirir Lote de Pasajes</h3>
+  </div>
+
+  <ion-card class="buy-tickets-card ion-no-margin">
+    <ion-card-content>
+      <p class="price-notice">Cada pasaje individual tiene un costo regulado de <strong>Bs. 90,00</strong>.</p>
+      
+      <!-- Selector de cantidad de pasajes -->
+      <ion-item lines="none" class="custom-select-item ion-margin-top">
+        <ion-icon name="ticket-outline" slot="start" color="medium"></ion-icon>
+        <ion-select 
+          placeholder="Selecciona cantidad" 
+          [value]="cantidadSeleccionada()"
+          (ionChange)="cambiarCantidad($event)"
+          interface="popover" 
+          style="width: 100%; text-align: left;">
+          <ion-select-option [value]="5">Lote de 5 pasajes</ion-select-option>
+          <ion-select-option [value]="10">Lote de 10 pasajes</ion-select-option>
+          <ion-select-option [value]="20">Lote de 20 pasajes</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Resumen del cobro recalculado dinámicamente -->
+      <div class="summary-receipt ion-margin-top">
+        <div class="receipt-row">
+          <span>Subtotal a debitar:</span>
+          <strong>Bs. {{ totalCalculado() | number:'1.2-2' }}</strong>
+        </div>
+        <p class="wallet-source-text">Se descontará del saldo disponible en tu Cartera Digital.</p>
+      </div>
+
+      <!-- Botón de acción para ejecutar la compra -->
+      <ion-button 
+        expand="block" 
+        shape="round" 
+        color="success" 
+        class="btn-buy-metro ion-margin-top"
+        (click)="confirmarCompra()">
+        <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+        Confirmar Compra
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
